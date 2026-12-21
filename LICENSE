@@ -1,25 +1,11 @@
 Copyright (c) 2026 Deelaka Yahaladeniya. All rights reserved.
 
-This repository and everything in it that the owner created - source code,
-documentation, configuration, trained model weights, result files and
-images - (together, "the Work") is proprietary and confidential.
+All original content in this repository and the hosted Hierax demonstration
+is proprietary. No licence is granted to copy, modify, redistribute or
+create derivative works without prior written permission.
 
-No licence is granted. Without the owner's prior written permission you may
-not copy, modify, adapt, translate, merge, publish, distribute, sublicense,
-sell, rent, host, re-upload or create derivative works from any part of the
-Work, in source or compiled form, and you may not use the Work, or any part of
-it, to train or evaluate other models.
+Third-party datasets keep their own licences and attribution requirements,
+listed in NOTICE.
 
-Where the owner makes a running demonstration of the Work available, you may
-use that demonstration as offered. Viewing this repository where the owner has
-shared it with you gives no further rights.
-
-Third-party material is not part of the Work and is not covered by this notice.
-Datasets, libraries and other third-party material keep their own licences and
-attribution requirements; they are listed in NOTICE and in
-docs/LICENCE_REGISTER.md. Nothing in this notice restricts any right those
-licences give you over the third-party material itself.
-
-THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
-IN NO EVENT SHALL THE OWNER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY
-ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR ITS USE.
+THE SOFTWARE AND DEMONSTRATION ARE PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED.

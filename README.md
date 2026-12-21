@@ -10,8 +10,6 @@ The demo runs on Render's free tier, so it can take a minute to load if nobody's
 
 Hierax is an experimental project built using publicly available datasets. It hasn't been certified for any safety-critical use. All models are exported in ONNX format, and the loader rejects pickle files to avoid the risks associated with executable Python objects.
 
-I'm keeping the source code private for now.
-
 ![Hierax web demo](assets/demo.png)
 
 ## What's in the demo
@@ -93,6 +91,6 @@ Hierax only processes recorded data. It doesn't transmit radio signals or contro
 
 ## License
 
-All rights reserved. See [LICENSE](LICENSE).
+The live demo and evaluation results are public here; the source code is private for now. All rights reserved. See [LICENSE](LICENSE).
 
 Dataset credits and licenses are listed in [NOTICE](NOTICE).
