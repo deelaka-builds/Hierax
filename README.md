@@ -2,13 +2,13 @@
 
 Multi-sensor drone detection and classification across radio (RF), radar and camera inputs. Each sensor runs its own ONNX model on CPU, followed by a calibrated fusion step that combines whichever sensors are available.
 
-**[Live demo](https://hierax.onrender.com)** (hosted on Render free tier; cold start takes ~50s after 15 min idle).
+**[Try Hierax](https://hierax.onrender.com)** (may take a few seconds to wake if idle).
 
 Experimental bench built on public datasets. Not certified for safety-critical use. Models are loaded strictly as ONNX (pickle files are rejected).
 
-![Hierax web demo](assets/demo.png)
+![Hierax web interface](assets/demo.png)
 
-## Demo
+## Web interface
 
 - Run any of the 18 bundled held-out test samples (RF, radar, visible camera, infrared camera).
 - Combine one sample per sensor to compare individual sensor scores against the fused output.
@@ -69,6 +69,6 @@ Camera data comes from Swedish airports, radar data from a single site in Madrid
 
 ## License
 
-The live demo and evaluation results are public here; source code is private for now. All rights reserved. See [LICENSE](LICENSE).
+The web app and evaluation results are public here; source code is private for now. All rights reserved. See [LICENSE](LICENSE).
 
 Third-party dataset attributions and licenses are in [NOTICE](NOTICE).
