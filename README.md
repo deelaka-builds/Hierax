@@ -1,44 +1,100 @@
 # Hierax
 
-Hierax is a drone detection and classification bench. It takes radio recordings, radar maps and camera frames, runs each one through its own small model, and then a fusion step combines whichever sensors are available into one answer about whether a drone is there and what kind it is. Everything runs on a normal CPU with no GPU.
+I built Hierax to see how well three different sensors could detect and identify drones, both individually and together. It uses radio recordings, radar maps and camera footage. Each has its own model, and a fusion step combines the results from whichever sensors are available.
 
-**[Try the live demo → https://hierax.onrender.com](https://hierax.onrender.com)**
+The whole thing runs on a CPU. No GPU required.
 
-*(Hosted on a free tier — if nobody has visited in the last 15 minutes, the first page load takes about 50 seconds to wake up.)*
+**[Try the live demo](https://hierax.onrender.com)**
 
-This is a portfolio project built on public datasets. It's an experiment and it isn't certified for anything safety related. The models are exported as ONNX files and the loader refuses pickle files, so nothing runs code when a model is loaded. Source code is currently kept private.
+The demo runs on Render's free tier, so it can take a minute to load if nobody's used it in a while.
 
-![Hierax three-sensor fusion detection demo](assets/demo-fusion.png)
+Hierax is an experimental project built using publicly available datasets. It hasn't been certified for any safety-critical use. All models are exported in ONNX format, and the loader rejects pickle files to avoid the risks associated with executable Python objects.
 
-## What you can try in the live demo
+I'm keeping the source code private for now.
 
-- Click any of the 18 bundled held-out test samples across radio, radar, visible-light camera and infrared camera.
-- Combine one sample per sensor into a fused three-sensor scene and see each sensor's probability and decision alongside the fused output.
-- Inspect the simulated flight replay showing how radio, radar, camera and fusion respond second by second as a drone enters and leaves an area.
-- Upload your own image, short video (up to 20 seconds), radio spectrum (`.npz`) or radar map (`.npz` or CSV), up to 25 MB. Uploads are processed in memory and deleted right after analysis.
+![Hierax three-sensor fusion demo](assets/demo-fusion.png)
 
-![Hierax simulated flight replay and held-out results](assets/demo-replay.png)
+## What's in the demo
 
-## How well it works
+- Try any of the 18 samples from the test sets, covering radio, radar, visible light and infrared.
+- Pick one sample from each sensor and compare the individual predictions with the combined result.
+- Watch a simulated drone enter and leave an area and see how each sensor responds throughout the flight.
+- Upload an image, a video of up to 20 seconds, a radio spectrum (`.npz`) or a radar map (`.npz` or CSV). The file size limit is 25 MB. Files are processed in memory and discarded immediately afterward.
 
-Every number below was measured on held-out recordings the models never saw during training. Splits are by recording, so frames from one clip never end up on both sides. Full tables, 95% confidence intervals and sample sizes are in [docs/RESULTS.md](docs/RESULTS.md).
+![Hierax simulated flight replay and results](assets/demo-replay.png)
 
-- **Radio (RF)** tells a drone from background about 98 percent of the time, with roughly 2 percent false alarms on background. Naming which drone it is does much worse, about half right.
-- **Radar** gets about 91 percent right across four classes (car, drone, person and background noise).
-- **Camera** finds a drone in about 92 percent of drone frames. Its false alarms are the weak spot, covered below.
-- **Fusion** with all three sensors is right just over 96 percent of the time on paired test scenes, with about 7 percent false alarms on scenes with no drone. Radio on its own scores a little higher on accuracy, about 98 percent. Fusion earns its place when only one sensor sees the drone: radio alone still catches about 95 percent, radar about 59 and the camera about 52, and a single confident sensor can still raise the alert.
-- **Speed on CPU** (2-core cloud CPU, no GPU): radio and radar models take under a millisecond per input, the camera takes about 90 ms for a 640 x 512 visible-light frame and about 22 ms for a 320 x 256 infrared frame, and the fusion step takes around a hundredth of a millisecond.
+## How well does it work?
 
-## What it gets wrong
+I split the datasets by recording rather than by individual frames. That way, the models couldn't train on part of a clip and then get tested on another part of the same clip. There's one exception involving the DJI Phantom, which I've explained below.
 
-The camera detector fires a lot when it shouldn't. It was trained from scratch at a small scale on a laptop-class CPU with no pretrained weights, and it raises a false alarm on about a third of bird frames, a bit over a quarter of airplane frames, half of helicopter frames and more than half of empty sky frames. The empty sky figure rests on only 178 frames, so its range is wide. A distant drone in visible light gets caught about 38 percent of the time, while infrared catches nearly all of them.
+The full results, including sample sizes and 95% confidence intervals, are in [docs/RESULTS.md](docs/RESULTS.md).
 
-Radio can say a drone is there far better than it can say which one. The DJI Phantom has a single recording in the dataset, so its validation and test samples come from the same flight.
+| Sensor | Test results |
+|---|---|
+| Radio | About 98% accuracy distinguishing drones from background, with roughly a 2% false alarm rate. Identifying the drone model was closer to 50%. |
+| Radar | About 91% accuracy across four classes (cars, drones, people and background noise). |
+| Camera | Detected drones in about 92% of frames containing one, although false alarms were a problem. |
+| All three combined | Just over 96% accuracy on paired test scenes, with a false alarm rate of about 7%. |
 
-Fusion was tested on paired samples. No public dataset has radio, radar and camera watching the same scene at once, so held-out samples from the three datasets were paired up. Real scenes would bring correlated problems like weather, clutter and blocked views that pairing hides.
+Radio alone actually scored higher than all three sensors combined on overall accuracy.
 
-The data is narrow too: the camera data comes from Swedish airports, the radar data from one site in Madrid and the radio data from three drones in one lab setup. The bench never transmits radio and never controls any hardware.
+Where things get more interesting is when only one sensor picks up the drone. In those tests, radio caught about 95% of drones, radar caught 59% and the camera caught 52%. The fusion step allows a single sensor to trigger an alert if it's confident enough, even when the other two disagree.
 
-## Licence
+### Performance
 
-All rights reserved, see [LICENSE](LICENSE). Third-party dataset attributions and licences are in [NOTICE](NOTICE).
+I ran the benchmarks on a two-core cloud CPU without a GPU.
+
+| Component | Processing time per input |
+|---|---:|
+| Radio | <1 ms |
+| Radar | <1 ms |
+| Visible-light camera (640 × 512) | ~90 ms |
+| Infrared camera (320 × 256) | ~22 ms |
+| Fusion | ~0.01 ms |
+
+## Where it falls short
+
+### The camera sees drones that aren't there
+
+This is the biggest problem with the current version. I trained the camera detector from scratch on a laptop-class CPU, without pretrained weights, and kept the training run fairly small.
+
+Here's how often it reported a drone when there wasn't one.
+
+| What's actually in the frame | False alarm rate |
+|---|---:|
+| Bird | About 33% |
+| Airplane | A little over 25% |
+| Helicopter | About 50% |
+| Empty sky | Over 50% |
+
+There were only 178 empty-sky frames in the test set, so there's quite a bit of uncertainty around that last figure.
+
+Distance also made a considerable difference. The visible-light camera picked up only about 38% of distant drones, while the infrared camera picked up nearly all of them.
+
+### Identifying the drone is harder than detecting it
+
+The radio model is fairly reliable at telling whether a drone is present. Ask it which drone, though, and it gets the answer right about half the time.
+
+There's also a limitation with the DJI Phantom data. The dataset contains just one recording of it, so the validation and test samples come from the same flight. I couldn't test how well the model would recognize a Phantom on a different flight.
+
+### The sensors haven't been tested together in the field
+
+I couldn't find a public dataset with radio, radar and camera recordings of the same drone at the same time. To test sensor fusion, I paired samples from the three separate test sets.
+
+That leaves an important question unanswered. How well would the combined system perform when all three sensors are observing the same scene under real conditions?
+
+Weather, clutter and obstructions can affect several sensors at once. Pairing unrelated recordings doesn't capture those effects, so the fusion results should be read with that limitation in mind.
+
+### The datasets cover a fairly narrow range of conditions
+
+The camera footage comes from Swedish airports, the radar recordings from a single site in Madrid and the radio recordings from three drones tested in the same lab setup.
+
+I'd need a much wider range of recordings to establish how well these results hold up elsewhere.
+
+Hierax only processes recorded data. It doesn't transmit radio signals or control any hardware.
+
+## License
+
+All rights reserved. See [LICENSE](LICENSE).
+
+Dataset credits and licenses are listed in [NOTICE](NOTICE).
