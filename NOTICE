@@ -1,0 +1,32 @@
+NOTICE - third-party material and required attributions
+
+This project's own code, documents and trained weights are covered by LICENSE (all rights reserved). The project uses the third-party datasets and open-source software listed below, each of which keeps its own licence. None of the raw datasets are included in this repository, and the download scripts fetch them from their official sources after checking each published licence. Model weights, calibration parameters, evaluation results and bundled demo samples in this repository were derived from those datasets as described below. A complete package-by-package register of Python dependencies, tools and datasets appears in docs/LICENCE_REGISTER.md.
+
+---------------------------------------------------------------------------
+1. DroneRF dataset (radio-frequency recordings) - CC BY 4.0
+---------------------------------------------------------------------------
+Creators - MHD Saria Allahham, Mohammad F. Al-Sa'd, Abdulla Al-Ali, Amr Mohamed, Tamer Khattab and Aiman Erbad (Qatar University).
+Title - "DroneRF dataset - A dataset of drones for RF-based detection, classification and identification", Mendeley Data V1 (https://doi.org/10.17632/f4c2b4n755.1), Data in Brief 26 (2019) 104313 (https://doi.org/10.1016/j.dib.2019.104313) and Al-Sa'd et al., Future Generation Computer Systems 100 (2019) 86-97 (https://doi.org/10.1016/j.future.2019.05.007).
+Licence - Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/).
+Copy used - identical CSV files mirrored at https://huggingface.co/datasets/Goorm-AI-04/DroneRF because the Mendeley file server refuses automated downloads, verified against per-file SHA-256 checksums in src/dronebench/rf/dronerf_manifest.json.
+Changes made - raw time-series segments were converted into Welch-averaged power spectra, split by recording, combined with synthetic receiver-free noise rows, and used to train and evaluate the RF classifier. Four 5-row spectra from held-out test recordings are bundled in samples/rf/ for the offline demo. No raw time-series recordings are redistributed. The dataset creators do not endorse this project.
+
+---------------------------------------------------------------------------
+2. Real Doppler RAD-DAR database (radar range-Doppler maps) - CC BY 4.0
+---------------------------------------------------------------------------
+Creator - Ignacio Roldan (Microwave and Radar Group, Universidad Politecnica de Madrid), published on Kaggle as "Real Doppler RAD-DAR database" (https://www.kaggle.com/datasets/iroldan/real-doppler-raddar-database).
+Associated paper - I. Roldan, C. R. del-Blanco, A. Duque de Quevedo, F. Ibanez Urzaiz, J. Gismero Menoyo, A. Asensio Lopez, D. Berjon, F. Jaureguizar and N. Garcia, IET Radar, Sonar & Navigation 14(4) (2020) 593-600 (https://doi.org/10.1049/iet-rsn.2019.0307).
+Licence - Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/).
+Changes made - maps were peak-normalised, grouped and split by recording session, augmented with a derived "nothing there" noise class built from background cells of each session, and used to train and evaluate the radar classifier. Three held-out test maps and one derived noise map are bundled in samples/radar/ for the offline demo. The full database is not redistributed. The dataset creator does not endorse this project.
+
+---------------------------------------------------------------------------
+3. Svanstrom et al. multi-sensor drone detection dataset (video) - CC0 1.0
+---------------------------------------------------------------------------
+Creators - Fredrik Svanstrom, Fernando Alonso-Fernandez and Cristofer Englund (Halmstad University), published on Zenodo (https://doi.org/10.5281/zenodo.5500576) with data paper "A dataset for multi-sensor drone detection", Data in Brief 39 (2021) 107521 (https://doi.org/10.1016/j.dib.2021.107521).
+Licence - CC0 1.0 Universal (public domain dedication). Attribution is optional under CC0 and is provided here as requested by the creators.
+Changes made - 48 visible-light clips listing a YouTube source and 22 clips with mismatched label lengths were excluded; the remaining 580 videos were grouped by visual continuity, split by recording group, and sampled into frames to train and evaluate the camera detector. Selected held-out test frames and one short clip are bundled in samples/camera/ for the offline demo.
+
+---------------------------------------------------------------------------
+4. Third-party software libraries and tools (installed separately)
+---------------------------------------------------------------------------
+Users install pinned Python packages (MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, PSF-2.0 and ZPL-2.1) from PyPI and optional CPU builds of PyTorch from download.pytorch.org using the hash-pinned lock files in requirements/. The Windows setup script downloads uv (MIT OR Apache-2.0) and a standalone Python 3.12 runtime (PSF-2.0 and bundled library licences) into a local runtime folder. Full versions, licences and official source URLs are listed in docs/LICENCE_REGISTER.md.
