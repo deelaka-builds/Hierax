@@ -12,7 +12,7 @@ Hierax is an experimental project built using publicly available datasets. It ha
 
 I'm keeping the source code private for now.
 
-![Hierax three-sensor fusion demo](assets/demo-fusion.png)
+![Hierax web demo](assets/demo.png)
 
 ## What's in the demo
 
@@ -20,8 +20,6 @@ I'm keeping the source code private for now.
 - Pick one sample from each sensor and compare the individual predictions with the combined result.
 - Watch a simulated drone enter and leave an area and see how each sensor responds throughout the flight.
 - Upload an image, a video of up to 20 seconds, a radio spectrum (`.npz`) or a radar map (`.npz` or CSV). The file size limit is 25 MB. Files are processed in memory and discarded immediately afterward.
-
-![Hierax simulated flight replay and results](assets/demo-replay.png)
 
 ## How well does it work?
 
